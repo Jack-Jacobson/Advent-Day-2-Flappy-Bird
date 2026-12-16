@@ -1,0 +1,85 @@
+[gd_scene format=4 uid="uid://bcolcjen8n50w"]
+
+[ext_resource type="Script" uid="uid://bqfmfl4y76wqp" path="res://scripts/main_scene.gd" id="1_7ykc4"]
+[ext_resource type="PackedScene" uid="uid://d3be8hjj0dre5" path="res://scenes/node_2d.tscn" id="1_w2twt"]
+[ext_resource type="Texture2D" uid="uid://dlvi7a77tll7t" path="res://Untitled Design-4.png" id="2_pu3yx"]
+[ext_resource type="Texture2D" uid="uid://5wxabcuegsp3" path="res://Untitled Design-5.png" id="3_gubc5"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4dvvg"]
+load_path = "res://.godot/imported/icon.svg-3175ba368487e4ef6cc399687003abda.ctex"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7ykc4"]
+texture = SubResource("CompressedTexture2D_4dvvg")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rnjyy"]
+texture = ExtResource("2_pu3yx")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4vge2"]
+texture = ExtResource("3_gubc5")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_pw63i"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_7ykc4")
+sources/1 = SubResource("TileSetAtlasSource_rnjyy")
+sources/2 = SubResource("TileSetAtlasSource_4vge2")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gubc5"]
+size = Vector2(3000, 64)
+
+[node name="main scene" type="Node2D" unique_id=237885681]
+script = ExtResource("1_7ykc4")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1187576489]
+scroll_scale = Vector2(0, 0)
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="Parallax2D" unique_id=1462971276]
+tile_map_data = PackedByteArray("AAAPAAAAAgAAAAAAAAAQAAAAAgAAAAAAAAARAAAAAgAAAAAAAAAAAAAAAgAAAAAAAAABAAAAAgAAAAAAAAACAAAAAgAAAAAAAAADAAAAAgAAAAAAAAAEAAAAAgAAAAAAAAAFAAAAAgAAAAAAAAAGAAAAAgAAAAAAAAAHAAAAAgAAAAAAAAAIAAAAAgAAAAAAAAAJAAAAAgAAAAAAAAAKAAAAAgAAAAAAAAALAAAAAgAAAAAAAAAMAAAAAgAAAAAAAAANAAAAAgAAAAAAAAAOAAAAAgAAAAAAAAAAAAkAAQAAAAAAAAABAAkAAQAAAAAAAAACAAkAAQAAAAAAAAADAAkAAQAAAAAAAAAEAAkAAQAAAAAAAAAFAAkAAQAAAAAAAAAGAAkAAQAAAAAAAAAHAAkAAQAAAAAAAAAIAAkAAQAAAAAAAAAJAAkAAQAAAAAAAAAKAAkAAQAAAAAAAAALAAkAAQAAAAAAAAAMAAkAAQAAAAAAAAANAAkAAQAAAAAAAAAOAAkAAQAAAAAAAAAPAAkAAQAAAAAAAAAQAAkAAQAAAAAAAAARAAkAAQAAAAAAAAASAAkAAQAAAAAAAAATAAkAAQAAAAAAAAAUAAkAAQAAAAAAAAAVAAkAAQAAAAAAAAAWAAkAAQAAAAAAAAAXAAkAAQAAAAAAAAASAAAAAgAAAAAAAAATAAAAAgAAAAAAAAAUAAAAAgAAAAAAAAAVAAAAAgAAAAAAAAAWAAAAAgAAAAAAAAAXAAAAAgAAAAAAAAA=")
+tile_set = SubResource("TileSet_pw63i")
+
+[node name="player" parent="." unique_id=700898821 instance=ExtResource("1_w2twt")]
+position = Vector2(0, 320)
+
+[node name="borders" type="StaticBody2D" parent="." unique_id=1460339166]
+
+[node name="ceiling" type="CollisionShape2D" parent="borders" unique_id=312469321]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_gubc5")
+
+[node name="floor" type="CollisionShape2D" parent="borders" unique_id=168918151]
+position = Vector2(0, 608)
+shape = SubResource("RectangleShape2D_gubc5")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=300488075]
+
+[node name="Label" type="Label" parent="UI" unique_id=1425440626]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 70.0
+offset_bottom = 137.0
+grow_horizontal = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 48
+text = "0"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="UI" unique_id=1013213837]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Press Space or Click to Jump!"
+horizontal_alignment = 1
+vertical_alignment = 1
